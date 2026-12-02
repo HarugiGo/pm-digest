@@ -1,0 +1,1132 @@
+<title>PM Digest</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Libre+Franklin:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&display=swap">
+
+<style>
+  :root {
+    /* cool blue-grey paper, slate ink, single signal-amber accent */
+    --bg: #E9ECF1;
+    --surface: #FBFCFE;
+    --ink: #191C23;
+    --ink-soft: #474E5B;
+    --ink-faint: #79818F;
+    --line: #D2D7E0;
+    --line-strong: #191C23;
+    --accent: #C98A00;
+    --accent-ink: #8A5A00;
+    --accent-wash: #FBF2DC;
+    --accent-wash-edge: #E9B84A;
+    --good: #2E7D57;
+    --shadow: 0 1px 2px rgba(24,28,35,.05), 0 12px 32px -18px rgba(24,28,35,.28);
+  }
+  :root:not([data-theme="light"]) {
+    @media (prefers-color-scheme: dark) {
+      --bg: #101319;
+      --surface: #191D25;
+      --ink: #E9EBF0;
+      --ink-soft: #A9B1BE;
+      --ink-faint: #6E7684;
+      --line: #2A2F39;
+      --line-strong: #E9EBF0;
+      --accent: #F0B429;
+      --accent-ink: #F5C556;
+      --accent-wash: rgba(240,180,41,.08);
+      --accent-wash-edge: rgba(240,180,41,.55);
+      --good: #58C08C;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 44px -20px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101319;
+    --surface: #191D25;
+    --ink: #E9EBF0;
+    --ink-soft: #A9B1BE;
+    --ink-faint: #6E7684;
+    --line: #2A2F39;
+    --line-strong: #E9EBF0;
+    --accent: #F0B429;
+    --accent-ink: #F5C556;
+    --accent-wash: rgba(240,180,41,.08);
+    --accent-wash-edge: rgba(240,180,41,.55);
+    --good: #58C08C;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 44px -20px rgba(0,0,0,.7);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Serif SC", "Libre Franklin", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.78;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 20px 88px; }
+
+  /* ---------- nameplate ---------- */
+  .plate { padding-top: 34px; }
+  .plate-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .signal { display: inline-flex; align-items: center; gap: 7px; }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+    animation: pulse 3.4s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+    70%,100% { box-shadow: 0 0 0 7px transparent; }
+  }
+
+  .toggle {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ink-soft); background: transparent;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 12px; cursor: pointer; transition: border-color .18s, color .18s;
+  }
+  .toggle:hover { color: var(--ink); border-color: var(--line-strong); }
+  .toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .masthead {
+    border-top: 3px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+    margin-top: 12px; padding: 18px 0 16px;
+  }
+  h1.title {
+    font-family: "Newsreader", Georgia, serif; font-weight: 600;
+    font-size: clamp(2.9rem, 11vw, 4.4rem); line-height: .96;
+    letter-spacing: -.02em; margin: 0; text-wrap: balance;
+  }
+  .title em { font-style: italic; font-weight: 500; color: var(--accent-ink); }
+  .tagline {
+    font-family: "Noto Serif SC", "Newsreader", serif; font-size: 1.06rem;
+    color: var(--ink-soft); margin: 12px 0 0; letter-spacing: .01em;
+  }
+
+  .dateline {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase;
+    color: var(--ink-faint); padding: 11px 0 0;
+  }
+  .dateline b { color: var(--ink-soft); font-weight: 600; }
+  .dateline .num { font-variant-numeric: tabular-nums; color: var(--accent-ink); font-weight: 600; }
+
+  /* ---------- today's signal (thesis lead) ---------- */
+  .lead {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 3px; box-shadow: var(--shadow);
+    padding: 24px 24px 22px; margin: 28px 0 8px;
+  }
+  .kicker {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--accent-ink); display: flex; align-items: center; gap: 9px; margin: 0 0 12px;
+  }
+  .kicker::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--accent-wash-edge), transparent); }
+  .lead h2 {
+    font-family: "Noto Serif SC", "Newsreader", serif; font-weight: 500;
+    font-size: 1.42rem; line-height: 1.5; letter-spacing: 0; margin: 0; text-wrap: pretty;
+  }
+  .lead h2 .mark {
+    background: linear-gradient(180deg, transparent 62%, color-mix(in srgb, var(--accent) 42%, transparent) 62%);
+    padding: 0 1px;
+  }
+
+  /* ---------- section rule ---------- */
+  .sec-head { display: flex; align-items: center; gap: 12px; margin: 46px 0 6px; }
+  .sec-head .lbl {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--ink); white-space: nowrap;
+  }
+  .sec-head .lbl .zh-lbl { font-family: "Noto Serif SC", serif; letter-spacing: .08em; margin-right: 6px; }
+  .sec-head .rule { flex: 1; height: 2px; background: var(--line-strong); }
+  .sec-head .count { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+
+  /* ---------- entry ---------- */
+  .entry { padding: 26px 0 4px; border-bottom: 1px solid var(--line); }
+  .entry:last-of-type { border-bottom: 0; }
+
+  .byline { margin-bottom: 12px; }
+  .tag {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--ink-faint); margin-bottom: 4px;
+  }
+  .tag .ch { color: var(--accent-ink); }
+  .name {
+    font-family: "Newsreader", Georgia, serif; font-weight: 600;
+    font-size: 1.34rem; line-height: 1.15; letter-spacing: -.01em; margin: 0; text-wrap: balance;
+  }
+  .name span { color: var(--ink-soft); font-weight: 400; font-style: italic; font-size: .96rem; }
+
+  /* zh body is PRIMARY */
+  .zh { margin: 0; }
+  .zh + .zh { margin-top: 12px; }
+
+  /* english-original channel — key quotes only */
+  .en-quote {
+    margin: 15px 0 4px; padding: 12px 16px;
+    background: var(--accent-wash); border-left: 2px solid var(--accent-wash-edge);
+    border-radius: 0 3px 3px 0;
+    font-family: "Newsreader", Georgia, serif; font-style: italic;
+    color: var(--ink-soft); font-size: 1.02rem; line-height: 1.6;
+  }
+  .en-quote p { margin: 0; }
+  .en-quote p + p { margin-top: 8px; }
+  .en-quote .q-lbl {
+    display: block; font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-style: normal; font-size: 9.5px; font-weight: 600; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--accent-ink); margin-bottom: 6px;
+  }
+
+  .receipts { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 2px; }
+  .receipts a {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11.5px; letter-spacing: .02em; color: var(--accent-ink);
+    text-decoration: none; padding: 3px 9px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+    transition: border-color .16s, background .16s, transform .16s;
+  }
+  .receipts a::before { content: "↗"; opacity: .7; }
+  .receipts a:hover { border-color: var(--accent-wash-edge); background: var(--accent-wash); transform: translateY(-1px); }
+  .receipts a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* podcast-specific */
+  .takeaway { display: flex; gap: 10px; margin: 4px 0 16px; font-size: 1.02rem; }
+  .takeaway .k {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--accent-ink); white-space: nowrap; padding-top: 6px;
+  }
+  .takeaway .v { margin: 0; font-weight: 600; }
+
+  blockquote {
+    margin: 18px 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--accent);
+    font-family: "Newsreader", Georgia, serif; font-style: italic;
+    font-size: 1.24rem; line-height: 1.42; color: var(--ink); text-wrap: pretty;
+  }
+  blockquote .src {
+    display: block; margin-top: 8px; font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-style: normal; font-size: 11px; letter-spacing: .04em; color: var(--ink-faint);
+  }
+
+  footer {
+    margin-top: 54px; padding-top: 20px; border-top: 3px solid var(--line-strong);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 11px; letter-spacing: .05em; color: var(--ink-faint); line-height: 1.9;
+  }
+  footer a { color: var(--accent-ink); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: .88em; background: var(--accent-wash); padding: 1px 5px; border-radius: 3px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { opacity: 0; transform: translateY(10px); animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+  }
+</style>
+<!-- FB_RAIL_CSS -->
+
+<style>
+  /* left sidebar rail (index only) */
+  .rail {
+    position: fixed;
+    top: 34px;
+    left: max(20px, calc((100vw - 720px) / 2 - 232px));
+    width: 200px;
+    max-height: calc(100vh - 68px);
+    overflow-y: auto;
+    z-index: 10;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  .rail-inner {
+    border-left: 2px solid var(--line-strong);
+    padding: 6px 0 6px 14px;
+  }
+  .rail-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px;
+  }
+  .rail-lbl {
+    font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--ink);
+  }
+  .rail-lbl .rail-zh {
+    font-family: "Noto Serif SC", serif; letter-spacing: .08em; margin-right: 6px;
+  }
+  .rail-count {
+    font-size: 10.5px; color: var(--ink-faint); font-variant-numeric: tabular-nums;
+    letter-spacing: .06em;
+  }
+  .rail .a-list { list-style: none; padding: 0; margin: 0; }
+  .rail .a-list li { margin: 0; }
+  .rail .a-list a {
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 8px 0; text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    transition: color .16s, border-color .16s, padding-left .16s;
+  }
+  .rail .a-list a:hover {
+    color: var(--accent-ink); border-color: var(--accent-wash-edge);
+    padding-left: 4px;
+  }
+  .rail .a-list .a-date {
+    font-size: 11.5px; letter-spacing: .06em; color: var(--ink);
+    font-variant-numeric: tabular-nums; font-weight: 600;
+  }
+  .rail .a-list .a-zh {
+    font-family: "Noto Serif SC", serif; font-size: 12px; color: var(--ink-faint);
+    letter-spacing: 0;
+  }
+  .rail .a-list .a-current > a {
+    color: var(--accent-ink); border-color: var(--accent-wash-edge);
+    padding-left: 4px;
+  }
+  .rail .a-list .a-current .a-date { color: var(--accent-ink); }
+  .rail .a-list a:hover .a-date,
+  .rail .a-list a:hover .a-zh { color: var(--accent-ink); }
+
+  /* rail scrollbar: subtle */
+  .rail::-webkit-scrollbar { width: 6px; }
+  .rail::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+  .rail::-webkit-scrollbar-thumb:hover { background: var(--line-strong); }
+
+  /* narrow viewport: rail becomes a top strip that scrolls horizontally */
+  @media (max-width: 1179px) {
+    .rail {
+      position: sticky; top: 0; left: 0; width: 100%; max-height: none;
+      background: var(--bg);
+      padding: 10px 20px 8px;
+      border-bottom: 1px solid var(--line);
+      overflow-x: auto; overflow-y: hidden;
+    }
+    .rail-inner {
+      border-left: 0; padding: 0;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .rail-head {
+      margin: 0; flex-shrink: 0; flex-direction: column;
+      align-items: flex-start; gap: 1px;
+    }
+    .rail .a-list {
+      display: flex; gap: 4px; flex-wrap: nowrap;
+    }
+    .rail .a-list li { flex-shrink: 0; }
+    .rail .a-list a {
+      flex-direction: row; align-items: baseline; gap: 6px;
+      padding: 6px 10px; border-bottom: 0;
+      border: 1px solid var(--line); border-radius: 999px;
+      background: var(--surface); white-space: nowrap;
+    }
+    .rail .a-list a:hover { padding-left: 10px; }
+    .rail .a-list .a-current > a {
+      padding-left: 10px; background: var(--accent-wash);
+      border-color: var(--accent-wash-edge);
+    }
+    .rail .a-list .a-zh { font-size: 11px; }
+  }
+</style>
+
+<!-- FB_EXTRA --><style>
+  .masthead { margin-top: 8px; }
+  .dateline { font-size: 15px; letter-spacing: .02em; text-transform: none; gap: 8px 22px; }
+  .dateline b { font-size: 17px; color: var(--ink); }
+  .dateline .num { font-size: 17px; }
+  .lead .kicker { font-size: 13px; letter-spacing: .14em; }
+  .lead .lead-p { font-size: 17px; line-height: 1.75; margin: 0; color: var(--ink); text-wrap: pretty; }
+  .lead .lead-p .mark { background: linear-gradient(transparent 62%, var(--accent-wash) 62%); color: var(--accent-ink); font-weight: 600; }
+  .sec-head .lbl .zh-lbl { font-size: 1.7rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); text-transform: none; margin: 0; }
+  .sec-sum { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 3px; padding: 14px 18px; margin: 14px 0 6px; font-size: 17px; }
+  .sec-sum p { margin: 0 0 6px; }
+  .sec-sum ol { margin: 4px 0 0; padding-left: 22px; }
+  .sec-sum .k { font-family: "Noto Serif SC", serif; font-size: 17px; font-weight: 700; color: var(--accent-ink); margin-right: 4px; }
+  .name .src { font-family: "IBM Plex Mono", "Noto Serif SC", monospace; font-style: normal; font-weight: 500; font-size: 12px; letter-spacing: .04em; color: var(--ink-faint); margin-left: 8px; white-space: nowrap; }
+  .time { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--ink-faint); margin: 4px 0 0; }
+  .receipts { justify-content: flex-end; }
+  .lst { list-style: none; padding: 0; margin: 6px 0 0; }
+  .lst li { padding: 9px 0; border-top: 1px dashed var(--line); }
+  .lst li:first-child { border-top: 0; }
+  .lst .t { color: var(--ink); text-decoration: none; font-weight: 500; }
+  .lst .t:hover { color: var(--accent-ink); }
+  .lst .m { display: block; font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--ink-faint); }
+  .grp { font-family: "Noto Serif SC", serif; font-size: 1.2rem; font-weight: 600; color: var(--accent-ink); letter-spacing: .04em; margin: 30px 0 0; padding-bottom: 4px; border-bottom: 1px solid var(--accent-wash-edge); }
+  .note { font-family: "IBM Plex Mono", "Noto Serif SC", monospace; font-size: 12px; color: var(--ink-faint); margin: 14px 0 0; line-height: 1.7; }
+  .sec-head, .grp, .entry { scroll-margin-top: 24px; }
+  .toc { position: fixed; top: 34px; right: max(20px, calc((100vw - 720px) / 2 - 252px)); width: 220px; max-height: calc(100vh - 68px); overflow-y: auto; z-index: 10; font-family: "Noto Serif SC", serif; }
+  .toc-inner { border-left: 2px solid var(--line-strong); padding: 6px 0 6px 14px; }
+  .toc-head { font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 600; letter-spacing: .2em; color: var(--ink); margin-bottom: 10px; }
+  .toc-head .rail-zh { font-family: "Noto Serif SC", serif; letter-spacing: .08em; margin-right: 6px; }
+  .toc ul { list-style: none; padding: 0; margin: 0; }
+  .toc a { text-decoration: none; color: var(--ink-faint); display: block; }
+  .toc a:hover, .toc a.on { color: var(--accent-ink); }
+  .toc .t-sec { margin: 0 0 10px; }
+  .toc .t-sec > a { font-size: 14px; font-weight: 600; color: var(--ink); padding: 4px 0; border-bottom: 1px solid var(--line); }
+  .toc .t-sec > a .n { font-family: "IBM Plex Mono", monospace; font-size: 10.5px; color: var(--ink-faint); font-weight: 400; margin-left: 6px; }
+  .toc .t-grp > a { font-size: 12.5px; font-weight: 600; color: var(--accent-ink); padding: 6px 0 2px; }
+  .toc .t-it > a { font-size: 12px; line-height: 1.45; padding: 3px 0 3px 8px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .toc::-webkit-scrollbar { width: 6px; } .toc::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+  .toc-m { display: none; }
+  @media (max-width: 1179px) {
+    .toc { display: none; }
+    .toc-m { display: block; margin: 18px 0 0; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); padding: 10px 14px; font-family: "Noto Serif SC", serif; }
+    .toc-m summary { cursor: pointer; font-weight: 600; font-size: 15px; color: var(--ink); }
+    .toc-m ul { list-style: none; padding: 0; margin: 8px 0 0; }
+    .toc-m a { text-decoration: none; color: var(--ink-faint); display: block; padding: 3px 0; }
+    .toc-m .t-sec > a { color: var(--ink); font-weight: 600; } .toc-m .t-grp > a { color: var(--accent-ink); padding-left: 8px; }
+    .toc-m .t-it { display: none; }
+    .sec-head, .grp, .entry { scroll-margin-top: 72px; }
+  }
+</style><!-- /FB_EXTRA -->
+<!-- YOHAKU --><style>
+:root{--bg:#f4f1ea;--surface:#f4f1ea;--ink:#23211d;--ink-soft:#23211d;--ink-faint:#8a8478;--line:transparent;--line-strong:transparent;--accent:#23211d;--accent-ink:#23211d;--accent-wash:transparent;--accent-wash-edge:transparent;--shadow:none}
+@media (prefers-color-scheme:dark){:root{--bg:#f4f1ea;--surface:#f4f1ea;--ink:#23211d;--ink-faint:#8a8478}}
+html,body{background:#f4f1ea!important}
+body,body *{font-family:"Noto Serif SC","Noto Serif CJK SC","Songti SC",serif!important;border-color:transparent!important;box-shadow:none!important}
+body{color:#23211d!important;font-size:16px!important;line-height:1.85!important;letter-spacing:.01em;-webkit-font-smoothing:antialiased}
+.wrap{max-width:640px!important}
+/* title: one quiet line */
+.masthead{border:0!important;padding:0!important;margin:56px 0 0!important}
+h1.title{font-family:"Noto Serif SC","Noto Serif CJK SC",serif!important;font-size:30px!important;font-weight:600!important;letter-spacing:.01em!important;line-height:1.2!important}
+h1.title br{display:none}
+h1.title em{font-style:normal!important;color:#23211d!important;font-weight:600!important;margin-left:.25em;font-family:inherit!important}
+.dateline{font-size:13px!important;text-transform:none!important;letter-spacing:.02em!important;color:#8a8478!important;gap:4px 18px!important;padding-top:14px!important}
+.dateline b,.dateline .num{color:#8a8478!important;font-weight:400!important;font-size:13px!important}
+/* summary */
+.lead{background:none!important;border:0!important;padding:0!important;margin:72px 0 0!important}
+.kicker{display:none!important}
+.lead .lead-p,.lead p,.lead h2{font-size:19px!important;line-height:1.95!important;color:#23211d!important;font-weight:400!important}
+.lead .mark{background:none!important;color:#b03a2e!important;font-weight:500!important}
+.lead *{color:#23211d!important;opacity:1!important}.lead .mark{color:#b03a2e!important}
+/* sections */
+.sec-head{margin:120px 0 0!important;display:block!important}
+.sec-head .rule,.sec-head .count{display:none!important}
+.sec-head .lbl .zh-lbl,.sec-head .lbl{font-family:"Noto Serif SC","Noto Serif CJK SC",serif!important;font-size:34px!important;font-weight:600!important;letter-spacing:.12em!important;color:#23211d!important}
+.sec-sum{background:none!important;border:0!important;padding:0!important;margin:24px 0 64px!important;font-size:17px!important;color:#23211d!important}
+.sec-sum .k{display:none!important}
+.sec-sum ol{padding-left:1.2em!important}
+/* entries */
+.entry{padding:0 0 56px!important;border:0!important}
+.name{font-size:17px!important;font-weight:600!important;line-height:1.6!important}
+.name .src{font-size:13px!important;font-weight:400!important;color:#8a8478!important;margin-left:10px!important;letter-spacing:0!important}
+.time{font-size:12px!important;color:#a8a194!important;margin:2px 0 12px!important;font-variant-numeric:tabular-nums}
+.entry p{color:#33302a!important}
+.receipts{gap:14px!important;margin-top:8px!important}
+.receipts a{background:none!important;border:0!important;padding:0!important;color:#23211d!important;font-size:12px!important;text-decoration:none!important}
+.receipts a::before{content:""!important}
+/* rails: lighter, Chinese only */
+.rail-lbl,.toc-head{font-size:0!important}
+.rail-lbl .rail-zh,.toc-head .rail-zh{font-size:12px!important;color:#23211d!important;letter-spacing:.1em!important;font-weight:500!important}
+.rail-count{display:none!important}
+.rail,.toc{font-size:12px!important}
+.a-zh{display:none!important}
+.a-date{color:#8a8478!important;font-size:12px!important;font-weight:400!important;letter-spacing:.02em!important}
+.a-current .a-date{color:#23211d!important}
+.toc-inner{border:0!important;padding:0!important}
+.toc .t-sec>a{font-size:13px!important;font-weight:500!important;border:0!important;color:#23211d!important}
+.toc .t-sec>a .n{display:none!important}
+.toc .t-it>a{color:#8a8478!important;padding-left:0!important}
+.toc a.on{color:#23211d!important}
+a.kw,.zh a.kw{color:inherit!important;text-decoration:none!important;border:0!important;background-image:linear-gradient(rgba(35,33,29,.35),rgba(35,33,29,.35))!important;background-size:100% 1px!important;background-repeat:no-repeat!important;background-position:0 95%!important}a.kw:hover{color:#23211d!important}
+.receipts a:not(:first-child){display:none!important}
+.receipts a:first-child{font-size:0!important}.receipts a:first-child::after{content:"原文";font-size:12px}
+.lead .mark,a.kw:hover{font-weight:600!important}.a-current .a-date{font-weight:600!important}
+.name{font-size:20px!important;font-weight:700!important;color:#1a1814!important;letter-spacing:.02em!important;line-height:1.5!important}
+.name .src{font-size:13px!important;font-weight:400!important}
+.entry p:not(.name):not(.time){font-size:15.5px!important;color:#4a463e!important;font-weight:400!important;line-height:2!important}
+.time{margin:4px 0 16px!important}
+.sec-sum,.sec-sum *{color:#33302a!important}
+.sec-head .lbl .zh-lbl,.sec-head .lbl{font-size:38px!important;font-weight:700!important;color:#1a1814!important}
+h1.title{font-weight:700!important;color:#1a1814!important}
+.mark,.lead .mark{color:#b03a2e!important;background:none!important}
+</style><!-- /YOHAKU -->
+<!-- PM_CSS --><style>
+/* ===== PM Digest 专用样式（Ada）— 设计稿，未接入任何流水线 =====
+   放置：yohaku.css（YOHAKU 块）之后，与 reading.css 同位置。通用版式（YOHAKU / FB_EXTRA / .site-switch）不在这里改。
+   规则：和纸·墨 —— 底 #f4f1ea、全衬线、只用墨色；标题 20px 粗深墨 #1a1814，正文 15.5px 浅墨 #4a463e、行高 2；
+        朱红 #b03a2e 只给「期号数字」和讲解里的「我的解读」标记；无线、框、阴影，靠留白分隔。
+   选择器统一用 .wrap .entry.pm-entry 前缀，才压得过 YOHAKU 里 .entry p:not(.name):not(.time) 的 !important。
+   class：见 STRUCTURE.md。 */
+
+/* —— 免责声明（与其他 Digest 完全一致）—— */
+p.disclaimer{margin:24px 0 0!important;font-size:13px!important;line-height:1.7!important;letter-spacing:.04em!important;font-weight:400!important;color:#6f695e!important;background:none!important;border:0!important;padding:0!important}
+
+/* —— 切换栏（四项；与 reading 页内联的那段相同，重复无害）—— */
+.site-switch{display:flex;gap:28px;justify-content:flex-end;margin:0 0 28px}
+.site-switch a{font:500 13px/1 -apple-system,Helvetica,Arial,sans-serif!important;letter-spacing:.06em!important;text-decoration:none!important;padding:6px 0!important;color:#9a9a9a!important;border-bottom:1.5px solid transparent!important}
+.site-switch a.on{color:#111!important;border-bottom-color:#111!important}
+.site-switch a:hover{color:#111!important}
+
+/* —— 小节标题下的一句话（「近期」的日期范围、「经典」的栏目说明）：不小于正文 —— */
+.sec-sum p.pm-sum{margin:0!important;font-size:17px!important;line-height:1.9!important;color:#4a463e!important;letter-spacing:.04em}
+
+/* —— 条目通用 —— */
+.wrap .entry.pm-entry{padding:0 0 88px!important;scroll-margin-top:24px}
+.wrap .entry.pm-entry.pm-brief{padding-bottom:64px!important}
+.wrap article.entry.pm-entry:last-of-type{padding-bottom:40px!important}
+.wrap .entry.pm-entry p.name{margin:0!important}
+.wrap .entry.pm-entry p.name .src{display:inline-block}
+/* 来源行：小号灰 */
+.wrap .entry.pm-entry p.pm-src{font-size:13px!important;line-height:1.8!important;color:#6f695e!important;letter-spacing:.03em!important;margin:6px 0 0!important}
+/* 依据 / 备注：小号灰，前面灰色标签 */
+.wrap .entry.pm-entry p.pm-note{font-size:13px!important;line-height:1.8!important;color:#6f695e!important;letter-spacing:.03em!important;margin:4px 0 0!important}
+.wrap .entry.pm-entry p.pm-note .pm-k{color:#8a8478;margin-right:.8em}
+
+/* —— 小标题（原文 / 背景 / 核心观点 / 对 PM 的启发 / 下期预告）：14px 深墨、字距宽，比标题轻、比灰字重 —— */
+.wrap .entry.pm-entry p.pm-label,.wrap p.pm-label{font-size:14px!important;line-height:1.6!important;color:#23211d!important;letter-spacing:.2em!important;font-weight:600!important;margin:44px 0 10px!important}
+
+/* —— 连载标签：小灰字，期号数字朱红 —— */
+.wrap .entry.pm-entry p.pm-serial-no{font-size:13px!important;line-height:1!important;color:#8a8478!important;letter-spacing:.14em!important;font-weight:400!important;margin:0 0 14px!important;font-variant-numeric:tabular-nums}
+.wrap .entry.pm-entry p.pm-serial-no .pm-n{color:#b03a2e;font-weight:600;font-size:15px;letter-spacing:.04em;margin:0 .35em}
+.wrap .entry.pm-entry p.pm-serial-no .pm-of{margin-left:.9em;color:#a8a194}
+
+/* —— 本期范围 / 来源说明（连载信息块）—— */
+.pm-meta{margin:26px 0 0}
+.wrap .entry.pm-entry .pm-meta p{margin:0 0 18px!important}
+.wrap .entry.pm-entry .pm-meta p.pm-scope{font-size:15.5px!important;line-height:2!important;color:#4a463e!important}
+.wrap .entry.pm-entry .pm-meta p.pm-scope .pm-k{display:block;font-size:13px;line-height:1.6;color:#8a8478;letter-spacing:.14em;margin-bottom:2px}
+.wrap .entry.pm-entry .pm-meta p.pm-note{font-size:13px!important;line-height:1.85!important;color:#6f695e!important;margin:0 0 14px!important}
+.wrap .entry.pm-entry .pm-meta p.pm-note .pm-k{display:block;margin:0 0 1px;color:#8a8478;letter-spacing:.1em}
+.pm-meta a,.pm-note a{color:#6f695e!important;text-decoration:none!important;background-image:linear-gradient(rgba(35,33,29,.35),rgba(35,33,29,.35));background-size:100% 1px;background-repeat:no-repeat;background-position:0 95%;word-break:break-all}
+
+/* —— 原文：大于正文的深墨衬线，左缩进；条与条之间只靠留白 —— */
+.wrap .entry.pm-entry .pm-quote-block{margin:0 0 0 28px!important;padding:0!important}
+.wrap .entry.pm-entry .pm-quote-block p.pm-quote{font-size:18px!important;line-height:2.05!important;font-weight:500!important;font-style:normal!important;color:#1a1814!important;letter-spacing:.02em!important;margin:0 0 1em!important}
+.wrap .entry.pm-entry .pm-quote-block p.pm-skip{font-size:13px!important;line-height:1.8!important;color:#8a8478!important;letter-spacing:.04em!important;margin:1.4em 0 1.8em!important;font-weight:400!important}
+
+/* —— 编号列表（核心观点）/ 无编号列表（背景、对 PM 的启发）—— */
+.pm-pts,.pm-tips{list-style:none;margin:0;padding:0}
+.pm-pts{counter-reset:pt}
+.pm-pts>li,.pm-tips>li{position:relative;margin:0 0 .9em;padding-left:30px}
+.pm-pts>li::before{counter-increment:pt;content:counter(pt);position:absolute;left:0;top:.2em;font-size:13px;line-height:1.9;color:#8a8478;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.pm-tips>li{padding-left:0}
+.wrap .entry.pm-entry .pm-pts p,.wrap .entry.pm-entry .pm-tips p{margin:0!important}
+.pm-lead{display:block;font-weight:600;color:#1a1814;letter-spacing:.02em}
+.pm-lead .mark{font-weight:600}
+.pm-pts a,.pm-tips a,.pm-text a{color:#6f695e!important;text-decoration:none!important;background-image:linear-gradient(rgba(35,33,29,.35),rgba(35,33,29,.35));background-size:100% 1px;background-repeat:no-repeat;background-position:0 95%;word-break:break-all}
+.wrap .entry.pm-entry code{font-size:.92em;background:none;padding:0;color:#6f695e}
+.wrap .entry.pm-entry p.pm-text{margin:0 0 .6em!important}
+
+/* —— 链接：小号灰放右下，无下划线，后缀箭头 —— */
+.wrap .entry.pm-entry p.pm-links{display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin:18px 0 0!important;font-size:12px!important;line-height:1.7!important}
+.wrap .entry.pm-entry p.pm-links a{color:#6f695e!important;text-decoration:none!important;font-size:12px!important;letter-spacing:.02em;background:none!important;word-break:break-all}
+.wrap .entry.pm-entry p.pm-links a:hover{color:#23211d!important}
+.wrap .entry.pm-entry p.pm-links a::after{content:" →"}
+
+/* —— 朱红：只给「我的解读」等推断标记 —— */
+.wrap .entry.pm-entry .mark{color:#b03a2e!important;background:none!important;font-weight:600!important}
+
+/* —— 小节内分组标题（精读 / 简讯）：比小节标题小、比条目标题大 —— */
+.wrap h3.pm-grp{font-size:26px!important;font-weight:700!important;color:#1a1814!important;letter-spacing:.1em!important;line-height:1.4!important;margin:88px 0 40px!important;scroll-margin-top:24px}
+.wrap h3.pm-grp:first-child{margin-top:48px!important}
+
+/* —— 连载顺序 —— */
+.pm-queue{margin:0}
+.wrap .pm-queue p.pm-note{font-size:13px!important;line-height:1.8!important;color:#6f695e!important;margin:0 0 18px!important}
+.wrap .pm-queue p.pm-text{font-size:15.5px!important;line-height:2!important;color:#4a463e!important;margin:0 0 .5em!important}
+.wrap .pm-queue p.pm-q{font-size:15.5px!important;line-height:2!important;color:#4a463e!important;margin:0 0 .5em!important;padding-left:1.6em;text-indent:-1.6em}
+.wrap .pm-queue p.pm-label{margin-top:0!important}
+
+/* —— 目录：手机折叠里列出全部条目；条数小字隐藏 —— */
+.toc-m .t-sec>a .n{display:none!important}
+.toc-m .t-it{display:block!important}
+.toc-m .t-it>a{padding-left:8px!important}
+
+/* 正文第一个小节标题：去掉多余留白（桌面无「本期目录」折叠） */
+.toc-m+.sec-head{margin-top:72px!important}
+@media (max-width:640px){
+  .site-switch{gap:0;justify-content:space-between}
+  .site-switch a{font-size:12px!important;letter-spacing:.03em!important;white-space:nowrap}
+  .toc-m+.sec-head{margin-top:56px!important}
+  .wrap .entry.pm-entry{padding-bottom:72px!important}
+  .wrap .entry.pm-entry.pm-brief{padding-bottom:52px!important}
+  .wrap .entry.pm-entry .pm-quote-block{margin-left:14px!important}
+  .wrap .entry.pm-entry .pm-quote-block p.pm-quote{font-size:17px!important;line-height:2!important}
+  .wrap .entry.pm-entry p.name .src{display:block;margin:3px 0 0!important}
+  .pm-pts>li{padding-left:24px}
+  .wrap h3.pm-grp{font-size:24px!important;margin-top:72px!important}
+}
+
+/* —— 长标题换行：YOHAKU 把 .sec-head .lbl 做成 38px 小节标题，但未覆盖原样式的 white-space:nowrap，桌面宽下会冲进右侧目录 —— */
+.wrap{min-width:0;overflow-wrap:anywhere}
+.wrap .sec-head,.wrap .entry.pm-entry p.name,.wrap h3.pm-grp{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.wrap .sec-head .lbl,.wrap .sec-head .zh-lbl{white-space:normal!important;overflow-wrap:anywhere;max-width:100%;display:inline-block;min-width:0}
+
+/* ===== 手动书签：低干扰，不改变米白衬线版式 ===== */
+.wrap .entry.pm-entry .pm-entry-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px 16px;margin:0 0 14px;flex-wrap:wrap}
+.wrap .entry.pm-entry .pm-entry-head p.pm-serial-no,
+.wrap .entry.pm-entry .pm-entry-head p.name{margin:0!important;flex:1 1 auto;min-width:0}
+.wrap .entry.pm-entry button.r-mark-here,
+.rail button.r-clear-mark,
+.arch-m button.r-clear-mark{
+  appearance:none;-webkit-appearance:none;
+  background:none!important;border:0!important;box-shadow:none!important;
+  padding:6px 0;margin:0;cursor:pointer;
+  font:400 12px/1.6 inherit!important;
+  color:#8a8478!important;letter-spacing:.06em!important;
+  text-decoration:none!important;white-space:nowrap;flex:0 0 auto
+}
+.wrap .entry.pm-entry button.r-mark-here:hover,
+.rail button.r-clear-mark:hover,
+.arch-m button.r-clear-mark:hover{color:#23211d!important}
+.wrap .entry.pm-entry button.r-mark-here:focus-visible,
+.rail a.r-last-read:focus-visible,
+.arch-m a.r-last-read:focus-visible,
+.rail button.r-clear-mark:focus-visible,
+.arch-m button.r-clear-mark:focus-visible{
+  outline:1px solid #23211d;outline-offset:3px
+}
+.wrap .entry.pm-entry.r-bookmarked{scroll-margin-top:24px}
+
+.rail .a-list li,
+.arch-m .a-list li{display:flex;align-items:center;gap:8px}
+.rail .a-list li > a:first-of-type,
+.arch-m .a-list li > a:first-of-type{flex:1 1 auto;min-width:0}
+.r-bookmark-slot{display:inline-flex;align-items:baseline;gap:6px;flex:0 0 auto;margin-left:2px}
+.rail a.r-last-read,
+.arch-m a.r-last-read{
+  display:inline!important;flex-direction:unset!important;
+  padding:0!important;border:0!important;background:none!important;
+  color:#6f695e!important;font-size:11px!important;font-weight:400!important;
+  letter-spacing:.04em!important;text-decoration:none!important;
+  white-space:nowrap;line-height:1.4
+}
+.rail a.r-last-read:hover,
+.arch-m a.r-last-read:hover{color:#23211d!important;padding-left:0!important}
+.rail button.r-clear-mark,
+.arch-m button.r-clear-mark{padding:0;letter-spacing:.04em!important;font-size:11px!important}
+
+.r-bookmark-status{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0
+}
+
+@media (max-width:1179px){
+  .wrap .entry.pm-entry{scroll-margin-top:24px}
+  .arch-m .a-list li.r-has-bookmark{flex-wrap:wrap}
+}
+@media (max-width:640px){
+  .wrap .entry.pm-entry .pm-entry-head{margin-bottom:12px}
+  .wrap .entry.pm-entry button.r-mark-here{padding:8px 0}
+}
+</style><!-- /PM_CSS --><style>/* PM_EXTRA */
+.arch-m{display:none}
+@media (max-width:1179px){
+  .rail{display:none!important}
+  .arch-m{display:block;margin:0 0 18px}
+  .arch-m summary{cursor:pointer;font-size:13px;letter-spacing:.14em;color:#23211d;list-style:none;padding:6px 0}
+  .arch-m summary::-webkit-details-marker{display:none}
+  .arch-m summary::before{content:"▸ ";color:#8a8478}.arch-m[open] summary::before{content:"▾ "}
+  .arch-m .a-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+  .arch-m .a-list a{display:block;text-decoration:none;font-size:13px;color:#6f695e;padding:2px 0}
+  .arch-m .a-list .a-zh{display:none}
+  .arch-m .a-list .a-current a{color:#1a1814;border-bottom:1px solid #1a1814}
+}</style>
+<!-- /FB_RAIL_CSS -->
+
+
+
+
+<aside class="rail" aria-label="往期归档" data-digest-date="2026-12-03">
+  <div class="rail-inner">
+    <div class="rail-head">
+      <span class="rail-lbl"><span class="rail-zh">往期</span>Archive</span>
+      <span class="rail-count">30 期</span>
+    </div>
+    <ul class="a-list">
+      <li class="a-current" data-date="2026-12-03"><a href="digest-2026-12-03.html"><span class="a-date">2026-12-03</span><span class="a-zh">周四 · 2026年12月3日</span></a></li>
+      <li data-date="2026-12-02"><a href="digest-2026-12-02.html"><span class="a-date">2026-12-02</span><span class="a-zh">周三 · 2026年12月2日</span></a></li>
+      <li data-date="2026-12-01"><a href="digest-2026-12-01.html"><span class="a-date">2026-12-01</span><span class="a-zh">周二 · 2026年12月1日</span></a></li>
+      <li data-date="2026-11-30"><a href="digest-2026-11-30.html"><span class="a-date">2026-11-30</span><span class="a-zh">周一 · 2026年11月30日</span></a></li>
+      <li data-date="2026-11-29"><a href="digest-2026-11-29.html"><span class="a-date">2026-11-29</span><span class="a-zh">周日 · 2026年11月29日</span></a></li>
+      <li data-date="2026-11-28"><a href="digest-2026-11-28.html"><span class="a-date">2026-11-28</span><span class="a-zh">周六 · 2026年11月28日</span></a></li>
+      <li data-date="2026-11-27"><a href="digest-2026-11-27.html"><span class="a-date">2026-11-27</span><span class="a-zh">周五 · 2026年11月27日</span></a></li>
+      <li data-date="2026-11-26"><a href="digest-2026-11-26.html"><span class="a-date">2026-11-26</span><span class="a-zh">周四 · 2026年11月26日</span></a></li>
+      <li data-date="2026-11-25"><a href="digest-2026-11-25.html"><span class="a-date">2026-11-25</span><span class="a-zh">周三 · 2026年11月25日</span></a></li>
+      <li data-date="2026-11-24"><a href="digest-2026-11-24.html"><span class="a-date">2026-11-24</span><span class="a-zh">周二 · 2026年11月24日</span></a></li>
+      <li data-date="2026-11-23"><a href="digest-2026-11-23.html"><span class="a-date">2026-11-23</span><span class="a-zh">周一 · 2026年11月23日</span></a></li>
+      <li data-date="2026-11-22"><a href="digest-2026-11-22.html"><span class="a-date">2026-11-22</span><span class="a-zh">周日 · 2026年11月22日</span></a></li>
+      <li data-date="2026-11-21"><a href="digest-2026-11-21.html"><span class="a-date">2026-11-21</span><span class="a-zh">周六 · 2026年11月21日</span></a></li>
+      <li data-date="2026-11-20"><a href="digest-2026-11-20.html"><span class="a-date">2026-11-20</span><span class="a-zh">周五 · 2026年11月20日</span></a></li>
+      <li data-date="2026-11-19"><a href="digest-2026-11-19.html"><span class="a-date">2026-11-19</span><span class="a-zh">周四 · 2026年11月19日</span></a></li>
+      <li data-date="2026-11-18"><a href="digest-2026-11-18.html"><span class="a-date">2026-11-18</span><span class="a-zh">周三 · 2026年11月18日</span></a></li>
+      <li data-date="2026-11-17"><a href="digest-2026-11-17.html"><span class="a-date">2026-11-17</span><span class="a-zh">周二 · 2026年11月17日</span></a></li>
+      <li data-date="2026-11-16"><a href="digest-2026-11-16.html"><span class="a-date">2026-11-16</span><span class="a-zh">周一 · 2026年11月16日</span></a></li>
+      <li data-date="2026-11-15"><a href="digest-2026-11-15.html"><span class="a-date">2026-11-15</span><span class="a-zh">周日 · 2026年11月15日</span></a></li>
+      <li data-date="2026-11-14"><a href="digest-2026-11-14.html"><span class="a-date">2026-11-14</span><span class="a-zh">周六 · 2026年11月14日</span></a></li>
+      <li data-date="2026-11-13"><a href="digest-2026-11-13.html"><span class="a-date">2026-11-13</span><span class="a-zh">周五 · 2026年11月13日</span></a></li>
+      <li data-date="2026-11-12"><a href="digest-2026-11-12.html"><span class="a-date">2026-11-12</span><span class="a-zh">周四 · 2026年11月12日</span></a></li>
+      <li data-date="2026-11-11"><a href="digest-2026-11-11.html"><span class="a-date">2026-11-11</span><span class="a-zh">周三 · 2026年11月11日</span></a></li>
+      <li data-date="2026-11-10"><a href="digest-2026-11-10.html"><span class="a-date">2026-11-10</span><span class="a-zh">周二 · 2026年11月10日</span></a></li>
+      <li data-date="2026-11-09"><a href="digest-2026-11-09.html"><span class="a-date">2026-11-09</span><span class="a-zh">周一 · 2026年11月9日</span></a></li>
+      <li data-date="2026-11-08"><a href="digest-2026-11-08.html"><span class="a-date">2026-11-08</span><span class="a-zh">周日 · 2026年11月8日</span></a></li>
+      <li data-date="2026-11-07"><a href="digest-2026-11-07.html"><span class="a-date">2026-11-07</span><span class="a-zh">周六 · 2026年11月7日</span></a></li>
+      <li data-date="2026-11-06"><a href="digest-2026-11-06.html"><span class="a-date">2026-11-06</span><span class="a-zh">周五 · 2026年11月6日</span></a></li>
+      <li data-date="2026-11-05"><a href="digest-2026-11-05.html"><span class="a-date">2026-11-05</span><span class="a-zh">周四 · 2026年11月5日</span></a></li>
+      <li data-date="2026-11-04"><a href="digest-2026-11-04.html"><span class="a-date">2026-11-04</span><span class="a-zh">周三 · 2026年11月4日</span></a></li>
+    </ul>
+    <p class="r-bookmark-status" role="status" aria-live="polite"></p>
+  </div>
+</aside>
+<script src="archive.js"></script>
+<nav class="toc" aria-label="本期目录"><div class="toc-inner"><div class="toc-head"><span class="rail-zh">本期目录</span>Contents</div><ul><li class="t-sec"><a href="#s-1">经典<span class="n">6</span></a><ul><li class="t-it"><a href="#e-serial">乔布斯《WWDC 1997 闭幕问答》</a></li><li class="t-it"><a href="#p-1">原文</a></li><li class="t-it"><a href="#p-2">背景</a></li><li class="t-it"><a href="#p-3">核心观点</a></li><li class="t-it"><a href="#p-4">对 PM 的启发</a></li><li class="t-it"><a href="#p-5">下期预告</a></li></ul></li><li class="t-sec"><a href="#s-2">近期<span class="n">3</span></a><ul><li class="t-it"><a href="#r1">老产品 + AI 多半白费功夫，拥抱被吞噬才是「救命稻草」</a></li><li class="t-it"><a href="#r2">浅吐复杂组织协同的 AI 痛苦</a></li><li class="t-it"><a href="#g-brief">简讯</a></li></ul></li></ul></div></nav>
+<div class="wrap">
+  <p class="disclaimer" role="note">以下内容均为 Grok AI 生成，不代表个人政治立场。</p>
+  <header class="plate">
+    <nav class="site-switch"><a href="../ai-builders-digest/">AI Digest</a><a href="../social-digest/">Social Digest</a><a href="../reading-digest/">Reading Digest</a><a href="../pm-digest/" class="on">PM Digest</a><a href="../fde-digest/">FDE Digest</a></nav>
+    <div class="masthead">
+      <h1 class="title">PM<br><em>Digest</em></h1>
+    </div>
+    <div class="dateline">
+      <span><b>周四 · 2026年12月3日</b></span>
+      <span><span class="num">2</span> 条精读</span>
+      <span><span class="num">2</span> 条简讯</span>
+    </div>
+  </header>
+<details class="arch-m"><summary>往期归档</summary><ul class="a-list">
+      <li class="a-current" data-date="2026-12-03"><a href="digest-2026-12-03.html"><span class="a-date">2026-12-03</span><span class="a-zh">周四 · 2026年12月3日</span></a></li>
+      <li data-date="2026-12-02"><a href="digest-2026-12-02.html"><span class="a-date">2026-12-02</span><span class="a-zh">周三 · 2026年12月2日</span></a></li>
+      <li data-date="2026-12-01"><a href="digest-2026-12-01.html"><span class="a-date">2026-12-01</span><span class="a-zh">周二 · 2026年12月1日</span></a></li>
+      <li data-date="2026-11-30"><a href="digest-2026-11-30.html"><span class="a-date">2026-11-30</span><span class="a-zh">周一 · 2026年11月30日</span></a></li>
+      <li data-date="2026-11-29"><a href="digest-2026-11-29.html"><span class="a-date">2026-11-29</span><span class="a-zh">周日 · 2026年11月29日</span></a></li>
+      <li data-date="2026-11-28"><a href="digest-2026-11-28.html"><span class="a-date">2026-11-28</span><span class="a-zh">周六 · 2026年11月28日</span></a></li>
+      <li data-date="2026-11-27"><a href="digest-2026-11-27.html"><span class="a-date">2026-11-27</span><span class="a-zh">周五 · 2026年11月27日</span></a></li>
+      <li data-date="2026-11-26"><a href="digest-2026-11-26.html"><span class="a-date">2026-11-26</span><span class="a-zh">周四 · 2026年11月26日</span></a></li>
+      <li data-date="2026-11-25"><a href="digest-2026-11-25.html"><span class="a-date">2026-11-25</span><span class="a-zh">周三 · 2026年11月25日</span></a></li>
+      <li data-date="2026-11-24"><a href="digest-2026-11-24.html"><span class="a-date">2026-11-24</span><span class="a-zh">周二 · 2026年11月24日</span></a></li>
+      <li data-date="2026-11-23"><a href="digest-2026-11-23.html"><span class="a-date">2026-11-23</span><span class="a-zh">周一 · 2026年11月23日</span></a></li>
+      <li data-date="2026-11-22"><a href="digest-2026-11-22.html"><span class="a-date">2026-11-22</span><span class="a-zh">周日 · 2026年11月22日</span></a></li>
+      <li data-date="2026-11-21"><a href="digest-2026-11-21.html"><span class="a-date">2026-11-21</span><span class="a-zh">周六 · 2026年11月21日</span></a></li>
+      <li data-date="2026-11-20"><a href="digest-2026-11-20.html"><span class="a-date">2026-11-20</span><span class="a-zh">周五 · 2026年11月20日</span></a></li>
+      <li data-date="2026-11-19"><a href="digest-2026-11-19.html"><span class="a-date">2026-11-19</span><span class="a-zh">周四 · 2026年11月19日</span></a></li>
+      <li data-date="2026-11-18"><a href="digest-2026-11-18.html"><span class="a-date">2026-11-18</span><span class="a-zh">周三 · 2026年11月18日</span></a></li>
+      <li data-date="2026-11-17"><a href="digest-2026-11-17.html"><span class="a-date">2026-11-17</span><span class="a-zh">周二 · 2026年11月17日</span></a></li>
+      <li data-date="2026-11-16"><a href="digest-2026-11-16.html"><span class="a-date">2026-11-16</span><span class="a-zh">周一 · 2026年11月16日</span></a></li>
+      <li data-date="2026-11-15"><a href="digest-2026-11-15.html"><span class="a-date">2026-11-15</span><span class="a-zh">周日 · 2026年11月15日</span></a></li>
+      <li data-date="2026-11-14"><a href="digest-2026-11-14.html"><span class="a-date">2026-11-14</span><span class="a-zh">周六 · 2026年11月14日</span></a></li>
+      <li data-date="2026-11-13"><a href="digest-2026-11-13.html"><span class="a-date">2026-11-13</span><span class="a-zh">周五 · 2026年11月13日</span></a></li>
+      <li data-date="2026-11-12"><a href="digest-2026-11-12.html"><span class="a-date">2026-11-12</span><span class="a-zh">周四 · 2026年11月12日</span></a></li>
+      <li data-date="2026-11-11"><a href="digest-2026-11-11.html"><span class="a-date">2026-11-11</span><span class="a-zh">周三 · 2026年11月11日</span></a></li>
+      <li data-date="2026-11-10"><a href="digest-2026-11-10.html"><span class="a-date">2026-11-10</span><span class="a-zh">周二 · 2026年11月10日</span></a></li>
+      <li data-date="2026-11-09"><a href="digest-2026-11-09.html"><span class="a-date">2026-11-09</span><span class="a-zh">周一 · 2026年11月9日</span></a></li>
+      <li data-date="2026-11-08"><a href="digest-2026-11-08.html"><span class="a-date">2026-11-08</span><span class="a-zh">周日 · 2026年11月8日</span></a></li>
+      <li data-date="2026-11-07"><a href="digest-2026-11-07.html"><span class="a-date">2026-11-07</span><span class="a-zh">周六 · 2026年11月7日</span></a></li>
+      <li data-date="2026-11-06"><a href="digest-2026-11-06.html"><span class="a-date">2026-11-06</span><span class="a-zh">周五 · 2026年11月6日</span></a></li>
+      <li data-date="2026-11-05"><a href="digest-2026-11-05.html"><span class="a-date">2026-11-05</span><span class="a-zh">周四 · 2026年11月5日</span></a></li>
+      <li data-date="2026-11-04"><a href="digest-2026-11-04.html"><span class="a-date">2026-11-04</span><span class="a-zh">周三 · 2026年11月4日</span></a></li>
+</ul></details>
+<details class="toc-m"><summary>本期目录</summary><ul><li class="t-sec"><a href="#s-1">经典<span class="n">6</span></a><ul><li class="t-it"><a href="#e-serial">乔布斯《WWDC 1997 闭幕问答》</a></li><li class="t-it"><a href="#p-1">原文</a></li><li class="t-it"><a href="#p-2">背景</a></li><li class="t-it"><a href="#p-3">核心观点</a></li><li class="t-it"><a href="#p-4">对 PM 的启发</a></li><li class="t-it"><a href="#p-5">下期预告</a></li></ul></li><li class="t-sec"><a href="#s-2">近期<span class="n">3</span></a><ul><li class="t-it"><a href="#r1">老产品 + AI 多半白费功夫，拥抱被吞噬才是「救命稻草」</a></li><li class="t-it"><a href="#r2">浅吐复杂组织协同的 AI 痛苦</a></li><li class="t-it"><a href="#g-brief">简讯</a></li></ul></li></ul></details>
+<div class="sec-head" id="s-1">
+  <span class="lbl"><span class="zh-lbl">经典</span></span>
+</div>
+<div class="sec-sum"><p class="pm-sum">逐段精读连载</p></div>
+
+<article class="entry pm-entry pm-serial" id="e-serial" data-entry-id="e-serial">
+  <div class="pm-entry-head">
+    <p class="pm-serial-no">连载 · 第<span class="pm-n">4</span>期<span class="pm-of">共约 18 期</span></p>
+    <button type="button" class="r-mark-here" data-entry-id="e-serial" aria-pressed="false" aria-label="标记读到这里，连载">标记读到这里</button>
+  </div>
+  <h3 class="name">乔布斯《WWDC 1997 闭幕问答》</h3>
+  <div class="pm-meta">
+    <p class="pm-scope"><span class="pm-k">本期范围</span>从「You said in your opening ground rules, that there were lots of holes…」讲到「…is Byzantine by comparison.」（页面时间戳 00:13:11–00:18:34）。主题：通信密集型计算的机会；存储与备份；千兆以太网与「网络拨号音」。本期合并了分期草案里原先分开的两问。原文止于「is Byzantine by comparison.」；下一句「So there&#x27;s about three or four things like that…」（00:18:34）已是第 5 期的开头，留到下期。</p>
+    <p class="pm-note"><span class="pm-k">文字稿来源（主）</span>all about Steve Jobs.com 带时间戳转录，页面标题为 *WWDC Closing Chat*，标日期 13 May 1997。<a href="https://allaboutstevejobs.com/videos/keynotes/wwdc_1997_closing_chat">https://allaboutstevejobs.com/videos/keynotes/wwdc_1997_closing_chat</a> 本连载以这份带时间戳的主稿为准。</p>
+    <p class="pm-note"><span class="pm-k">交叉核对</span>Sebastiaan van der Lans 整理稿 <a href="https://sebastiaanvanderlans.com/steve-jobs-wwdc-1997/">https://sebastiaanvanderlans.com/steve-jobs-wwdc-1997/</a> ；YouTube 视频 <a href="https://www.youtube.com/watch?v=H8eP99neOVs">https://www.youtube.com/watch?v=H8eP99neOVs</a> 。整理稿与主稿有多处措辞出入，其中几处会改变理解，见下方「背景」，不采用整理稿的写法。</p>
+    <p class="pm-note"><span class="pm-k">跳过</span>提问之后的「Sure. Um.」（00:13:27）是简短应承，不单独展开。</p>
+  </div>
+  <section class="pm-part" id="p-1">
+    <p class="pm-label">原文</p>
+    <div class="pm-quote-block">
+      <p class="pm-quote">Developer: Good morning. You said in your opening ground rules, that there were lots of holes, holes that Apple couldn&#x27;t necessarily do themselves without this community. As a visionary, do you think you could spend a couple of minutes either in writing or talking about those holes?</p>
+      <p class="pm-quote">SJ: Much of the great leverage of using computers these days is using them, not just for computationally intensive tasks, but using them as a window into communication-intensive tasks, as you know. And never have I seen something more powerful than this computation combined with this network technology that we now have. So not only networks throughout an organization, but of course, the wide area networks through the internet. And I just want to focus on, something that&#x27;s very close to my heart, which is living in a high-speed network world, to get your job done every day.</p>
+      <p class="pm-quote">Now, how many of you manage your own storage on your computers? How many of you back up your computers as an example? How many of you had a crash in the last, you know, three years? Four years? Right. Okay.</p>
+      <p class="pm-quote">Let me describe the world I live in. About eight years ago, we had high speed networking, connected to our now obsolete NeXT hardware, running NeXTSTEP at the time. And, because we were using NFS, we were able to take all of our personal data, our home directories we called them, off of our local machines, and put them on a server. And the software made that completely transparent. And because the server had a lot of RAM on it, in some cases, it was actually faster to get stuff from the server than it was to get stuff off your local hard disk, because in some cases it will be cashed in the RAM of the server that was in popular use.</p>
+      <p class="pm-quote">But what was really remarkable was that the organization could hire a professional person to back up that server every night, and could afford to spend a little bit more on that server, so maybe it had redundant disc drives, redundant power supplies.</p>
+      <p class="pm-quote">And you know, in the last seven years, you know how many times I have lost any personal data? Zero. Do you know, many times I backed up my computer? Zero. I have computers at Apple, at NeXT, at Pixar, and at home. I walk up to any of them and log in as myself, it goes over the network, finds my home directory on the server, and it just is - I&#x27;ve got my stuff, wherever I am. Wherever I am. And none of that is on a local hard disk.</p>
+      <p class="pm-quote">Now what&#x27;s really interesting to me is that gigabit Ethernet is coming. With gigabit Ethernet, it is faster in every case to talk to the server than it is my local hard disk. And one of the things I&#x27;m really excited about is to look at that personal computer, and take out every moving part except the keyboard and the mouse. I don&#x27;t need a hard disk in my computer if I can get to the server faster. See, because I look at that network connection as NFS dial tone.</p>
+      <p class="pm-quote">I get internet dial tone and NFS dial tone over that wire. And I don&#x27;t care how it&#x27;s done. I don&#x27;t care what box is at the other end. We have even used an (unintelligble) at NeXT, right? Big one. Spent half a million bucks on it. It was worth it. We did a lot of software development. Nobody ever lost anything. Never had to worry about that stuff. But you could have smaller ones. But managing a network like this is a pain in the butt. Setting it up, getting it all to work is really complicated.</p>
+      <p class="pm-quote">One of my hopes is that Apple can do for this new type of network - not so new, but for the average person it&#x27;s new - with gigabit Ethernet technologies, and some of the new server stuff that&#x27;s coming down the pipe, and some thin - thinner hardware clients, hardware clients that are thinner, not necessarily software, that Apple could make that as plug and play for mere mortals as it made the user experience over a decade ago. That&#x27;s one of the things where I think there&#x27;s a giant hole. And I can&#x27;t communicate to you how awesome this is unless you use it. And what you would decide, within a, you know, a day or two, is that carrying around these non-connected computers or computers with tons of state in them, tons of data and state in them, is Byzantine by comparison.</p>
+    </div>
+  </section>
+  <section class="pm-part" id="p-2">
+    <p class="pm-label">背景</p>
+    <p class="pm-text">这段问答发生在 WWDC 1997 的闭幕交流里，距离他回到苹果大约半年。上一期里，他把「Apple 这几年把头埋在沙里」具体说到了网络计算：Mac 在真正利用网络这件事上落后，而且因为专有化，还活在自己的小世界里。这一期开发者要他讲开场时提到的那些「缺口」——苹果自己未必能补上、需要开发者社区一起做的部分。他没有先报一份功能清单，而是先讲自己已经生活在其中的那个高速网络世界，再把「缺口」落到：怎样把这套对专业环境已经成立的事，做成普通人也能即插即用的东西。</p>
+    <p class="pm-text">NFS 是他原文里的说法，指把主目录放到服务器上、对本地机器保持透明的那套网络文件系统。主稿在后文把那条网络连接称为 NFS dial tone（NFS 拨号音），并与 internet dial tone 并列；「拨号音」在这里是一个比喻：像拿起电话就能听到拨号音那样，能力本身是现成的，不必先去理解另一端是什么设备。整理稿把这一处写成了 MFS Dialtone。鉴于前面刚明确说 because we were using NFS，本期仍以主稿的 NFS 为准，不采用整理稿的 MFS。</p>
+    <p class="pm-text">其他几处出入也需要说明。整理稿把开发者的问题写成 talking about those goals，既把 holes 改成了 goals，也删去了 either in writing or；主稿问的仍是那些缺口，并且允许他书面或口头讲。主稿里「it will be cashed in the RAM」按上下文应是 cached（缓存在内存里），整理稿正是写成 cached；引用仍按主稿原文，译文按「缓存」来译。主稿「Do you know, many times I backed up my computer?」少了 how，译文按问句补出。主稿在提到 NeXT 那台价值五十万美元的设备时，有一处标为 unintelligble（原文如此）的听不清的词，本期不猜测那是什么产品。他还特意说 thinner hardware clients, hardware clients that are thinner, not necessarily software：更薄的是硬件客户端，不一定是软件。整理稿把这句话收短了，这一层不再清楚。</p>
+    <p class="pm-text">他讲的「过去七年一次都没丢过数据、一次都没自己备份」，以及在苹果、NeXT、皮克斯和家里都能登录到同一份主目录，都是他当场描述的亲身使用经验，不是一组可单独核实的行业统计。五十万美元那台设备、以及「管理这样的网络很麻烦」，同样是他的现场叙述。本期不把这些细节外推成 1997 年整个行业的普遍状况。</p>
+  </section>
+  <section class="pm-part" id="p-3">
+    <p class="pm-label">核心观点</p>
+    <ol class="pm-pts">
+      <li><p><span class="pm-lead">开发者要他讲「缺口」，他先把杠杆从「算得快」转到「作为通信的窗口」。</span>提问针对的是开场里那些苹果自己未必能补上、需要社区一起做的 holes。他的回答从一件更根本的判断起头：今天使用计算机的很大一部分杠杆，已经不只是计算密集型任务，而是把计算机当作进入通信密集型任务的窗口。计算与现有网络技术结合在一起，是他见过最强大的事；范围既包括组织内部的网络，也包括经由互联网的广域网。他随后收窄到自己最关心的一点：生活在一个高速网络世界里，用它完成每天的工作。</p></li>
+      <li><p><span class="pm-lead">他把这套世界先讲成已经存在的日常，而不是一个尚未发明的未来。</span>大约八年前，他们就在后来已显过时的 NeXT 硬件和 NeXTSTEP 上，用 NFS 把个人数据和主目录从本地机器挪到服务器，而且软件把这件事做得完全透明。因为服务器内存更大，常用内容被缓存在服务器内存里时，取文件有时比本地硬盘还快。真正让他觉得了不起的，不是「文件在网上」，而是组织可以雇专人每晚备份那一台服务器，也可以为冗余磁盘和冗余电源多花一点钱。备份和容错从每个人自己的机器上，被收到了一个可以专业维护的地方。</p></li>
+      <li><p><span class="pm-lead">他自己给出的使用结果是：七年里没有丢过个人数据，也没有自己备份过计算机。</span>他在苹果、NeXT、皮克斯和家里都有计算机；走到任何一台前面，以自己的身份登录，网络会找到服务器上的主目录，东西就在那里，而且都不在本地硬盘上。他重复了 wherever I am。这里的产品结果很具体：人移动，数据不必随着那台机器一起移动。</p></li>
+      <li><p><span class="pm-lead">千兆以太网要来的时候，他把下一步说成「拿掉运动部件」，并把那根线看成拨号音。</span>有了千兆以太网，在任何情况下和服务器通信都会比访问本地硬盘更快。他感到兴奋的，是从个人计算机里拿掉除键盘和鼠标之外的每一个运动部件——如果连到服务器更快，就不需要本地硬盘。他把这条网络连接看成 NFS 拨号音：从同一根线里得到互联网拨号音和 NFS 拨号音，不关心它是怎么做到的，也不关心另一端是什么盒子。NeXT 用过一台很大的、花了五十万美元的设备，他觉得值得，因为做了大量软件开发却从没有人丢过东西，也不必为备份操心；但也可以有更小的。真正的麻烦随即出现：管理这样一套网络很痛苦，把它搭起来、让它全部跑通，非常复杂。</p></li>
+      <li><p><span class="pm-lead">他点名的巨大缺口，不是再发明一套网络，而是把这件对专业环境已经成立的事，做成普通人也能即插即用的东西。</span>这种网络其实并不那么新，但对普通人来说是新的。他希望苹果借助千兆以太网、正在到来的服务器能力，以及更薄的硬件客户端（他强调是硬件更薄，不一定是软件），像十多年前做用户体验那样，把它做成 mere mortals 也能 plug and play 的东西。这才是他认为的一个 giant hole。</p></li>
+      <li><p><span class="pm-lead">这套好处有一个限度：除非用过，否则讲不清；而用过一两天，就会觉得带着大量本地状态走来走去已经显得陈腐繁复。</span>I can&#x27;t communicate to you how awesome this is unless you use it. 他预想的判断期很短，只要一天或两天。对照物是那些没有联网的计算机，以及装着大量状态、大量数据和状态的计算机。Byzantine 在这里不是一句审美评价，而是说：和已经用过的那套相比，把状态背在自己身上，已经显得既繁复又过时。</p></li>
+    </ol>
+  </section>
+  <section class="pm-part" id="p-4">
+    <p class="pm-label">对 PM 的启发</p>
+    <ul class="pm-tips">
+      <li><p><span class="pm-lead">先问「缺口」是不是把已经能用的能力，做成普通人也能用的东西。</span>他讲的高速网络、远程主目录和专业备份，并不是当时还不存在的发明。缺口在于：对已经生活在这套环境里的人来说它很自然，对 average person 来说仍然太难搭、太难管。对 PM 来说，有时要补的不是再做一个新功能，而是降低那套已经有效的方案的使用门槛。</p></li>
+      <li><p><span class="pm-lead">能集中完成的维护，就不必再分给每个用户自己做。</span>每个人自己管理存储、自己备份、自己从崩溃里恢复，和他描述的「雇专人备份一台带冗余的服务器」不是同一类负担。把容错收到可以专业维护的地方，用户得到的结果是：七年里可以既不丢数据，也不自己做备份。做产品时要问的是，哪些本该由系统承担的维护，现在还留在每个人自己的机器上。</p></li>
+      <li><p><span class="pm-lead">「拨号音」是一种产品标准：能力在那里，用户不必先理解另一端是什么。</span>他不关心那根线是怎么做到的，也不关心另一端是什么盒子。用户要的是登录之后东西就在，而且无论走到哪一台机器前面都一样。对 PM 来说，如果一项能力还要求人先搞懂架构、选对设备和完成一套复杂的设置，它就还没有变成拨号音。</p></li>
+      <li><p><span class="pm-lead">把本地状态拿掉之前，先要面对「把它管起来仍然很难」这件事。</span>他一边设想拿掉硬盘和运动部件，一边承认管理这样的网络是 a pain in the butt。更薄的硬件客户端，只有在搭建和运行不再那么复杂时，才对普通人成立。去本地化、云端化或「瘦客户端」本身不是终点；真正的产品工作，往往落在设置、可靠性和日常维护上。</p></li>
+      <li><p><span class="pm-lead">有些关键体验讲不清，只能让人用一两天。</span>如果一种方案的优势必须用过才能被理解，演示、参数对比和口头说明都会偏短。对 PM 来说，这不一定意味着放弃解释，但要承认：有的判断期很短，有的判断必须发生在真实使用里。把大量数据和状态继续背在本地设备上，是不是已经显得陈腐，也要等到对照出现之后，才会变得清楚。</p></li>
+    </ul>
+  </section>
+  <section class="pm-part" id="p-5">
+    <p class="pm-label">下期预告</p>
+    <p class="pm-text">下期为乔布斯《WWDC 1997 闭幕问答》第 5 期（共约 18 期）。主题：最大的强项也可能是最大的弱点；硬件业务该不该退出。完整分期计划见内部清单。</p>
+  </section>
+</article>
+<div class="sec-head" id="s-2">
+  <span class="lbl"><span class="zh-lbl">近期</span></span>
+</div>
+<div class="sec-sum"><p class="pm-sum">过去一周的精读与简讯</p></div>
+
+<article class="entry pm-entry pm-deep" id="r1" data-entry-id="r1">
+  <div class="pm-entry-head">
+    <p class="name">老产品 + AI 多半白费功夫，拥抱被吞噬才是「救命稻草」<span class="src">张佳</span></p>
+    <button type="button" class="r-mark-here" data-entry-id="r1" aria-pressed="false" aria-label="标记读到这里，R1">标记读到这里</button>
+  </div>
+  <p class="pm-src">人人都是产品经理，作者张佳的AI实战笔记（微信公众号：喜新），2026-12-02。</p>
+  <p class="pm-note"><span class="pm-k">依据</span>已读完该文全文。这是一篇关于存量软件在通用 Agent 兴起后该如何自处的评论，不是评测报告。文中关于 Cloudflare「今年 6 月」披露 Bot 请求占 57.4% 的说法，作者据此写成「超过一半的用户已经不再是人」。本期对照了 SiliconANGLE 2026-06-04 的报道，其中转述 Cloudflare Radar 的数字为 57.4% 与 42.6%，并引述 Matthew Prince 称数据「有些messy」；Cloudflare 2026-12-01 的博客则写 more than 50% of traffic is now non-human。<a href="https://siliconangle.com/2026/06/04/ai-agent-web-traffic-surpassed-humans-lending-weight-dead-internet-theory/">https://siliconangle.com/2026/06/04/ai-agent-web-traffic-surpassed-humans-lending-weight-dead-internet-theory/</a> <a href="https://blog.cloudflare.com/agentic-internet-bot-report/">https://blog.cloudflare.com/agentic-internet-bot-report/</a> 精确口径（全部 bot 还是 agentic traffic、是否包含传统爬虫）在二手报道里并不完全一致，本期不把 57.4% 写成已单独核实的全网统计，也不沿用「把请求占比直接等同于用户占比」的说法。文中关于 WorkBuddy 连接器「已经多到需要路由」、豆包「剪影」插件、以及 Ardot、Figma、Axure 对 MCP 读取和编辑的权限差异，均依作者当场叙述，本期不另作独立查证。文末关于 2027 版课程的说明，不纳入下面的观点整理。</p>
+  <p class="pm-label">核心观点</p>
+  <ol class="pm-pts">
+    <li><p>**他的判断很硬：绝大多数「老产品 + AI」都是在白费功夫；存量软件更可能的活法，是放弃入口执念，主动拥抱「被吞噬」。** 他写自己最近常和 SaaS 团队的产品负责人讨论升级问题，聊到最后几乎都会变成同一个纠结：继续在自家产品里补 AI 体验，还是把 MCP 和 Skill 绑到 WorkBuddy 这类通用 Agent 上。从看到 Skills 这种形态开始，他就反复说：别再 +AI 了，也别再做垂直 Agent 了，先给自己找出路。</p></li>
+    <li><p>**他把市面上常见的「老产品 + AI」写成补丁，而不是一次分工翻转。** 他举出的典型做法包括：把搜索框做得更大、把「搜索」改成「智能搜索」，在右下角加一个 Copilot 按钮，在侧边栏放聊天框，再高级一点就外挂一个 RAG 知识库。但权限模型仍按「人和角色」来设计，数据模型、跨步骤的任务流、按账号席位收费的方式都没有变。他称之为「XXX-Chatbot版」。传统软件的逻辑是人围着软件转：人负责思考、拆任务、在不同软件之间切换和搬运数据，软件只负责单点执行。到了 Agent 时代，分工被他写成一次反转：人只表达最终意图，由通用 Agent 负责理解、规划、挑选工具并交付结果。</p></li>
+    <li><p>**交互复杂，并不自动等于「强 GUI 依赖」；对大多数产品来说，加 AI 是在优化操作路径，通用 Agent 则是在消灭操作路径。** 他承认，像 Figma、音视频剪辑这类严重依赖视口和时间线的产品，自然语言很难精准控制复杂的空间细节，因此还有较长的缓冲期。但剩下大约 80% 的产品——他点到格式转换、翻译、笔记、日程、CRM、项目管理、常规报表——界面本质上只是「数据库的可视化表单」。过去需要菜单和按钮，是因为计算机听不懂自然语言。当任务不再必须经过图形界面时，界面反而可能成为效率的阻碍。于是两件事不在同一个维度上竞争：你在老产品里加 AI，是在帮用户优化操作路径；通用 Agent 在做的，是直接消灭操作路径。短期或能缓住流失，长期看被吸收是他给出的判断。</p></li>
+    <li><p>**在自家产品里再造一个封闭的「专属 Agent」，在他看来往往比只加一个按钮更糟。** 办公软件做办公 Agent，财务软件做财务 Agent，看起来是在争入口，却搞混了「软件的功能边界」和「用户的任务边界」。稍微复杂一点的真实任务几乎都是跨系统的。他举的例子是：提取刚才会议里的客户需求，建好研发工单，排进下周日程，再发邮件确认。单个老产品只有局部上下文和局部执行权限，封闭 Agent 读不到外部沟通，改不了日历，也发不出邮件。他用的比喻是：在自家院子里修高铁，出了院门就断头。如果每家软件都要用户先唤醒自家的 Agent，用户反而会变成「管理一群 Agent 的调度员」。用户不需要几十个总指挥，只需要一个统一的任务入口。</p></li>
+    <li><p>**没有难以替代的方法，薄的垂直 Agent 终会被拆成 Skills；为了守住人类 DAU 而拒绝被调用，则被他写成主动出局。** 通用 Agent 握有跨场景使用频率、长期记忆和全局上下文，这是垂直产品很难跨越的结构性优势。只封装了行业提示词、固定工作流和简单查询的「薄垂直 Agent」，在他看来没有独立存在的必要。除非拥有无法被替代的方法；只要方法论可表达，甚至只是「示例可得」，就可能被做成 Skills 的竞品先把流量吃走。面对入口转移，成熟软件的本能往往是限制接口、封堵自动化、把操作锁在自己的 GUI 里，只为保住人类日活和原有订阅转化。他把竞争规则的变化写成：从争夺人类注意力，转向争夺机器调用权。不能被 Agent 发现、理解和顺畅调用的产品，会像当年不能被搜索引擎收录的网站一样，失去分发机会。</p></li>
+    <li><p>**拥抱开放，不等于无条件免费献祭；商业模式可以暂时不清楚，但不能先失去上桌资格。** 正确姿势被他写成「有价开放、可控开放」：身份认证、细粒度授权、配额限流、调用审计和独立计费。放弃界面入口，不是放弃商业主权，而是转移控制点——从控制用户的点击界面，转向控制能力质量、计费规则和随时终止授权的位置。老板会问：没人打开 App 了，按席位卖年费的逻辑还在吗，被调用的 Skill 或 API 靠什么赚钱？他的回答是：此刻还没有答案；但商业模式不明朗，不是固守旧形态的理由。转型期更大的风险，是失去上桌的资格。他建议先走向无头化，把产品拆成原子化的能力接口。最后要问的是：把图形界面、品牌曝光和用户使用习惯全部拿掉之后，还有什么是通用 Agent 无法低成本替代的？如果答案是没有，面临的就不是被吞噬，而是彻底消亡。如果答案是独家数据、必须 100% 确定执行的复杂业务规则、面向金融或物理世界的真实履约，或者合规背书与责任承担，就该把资源投到这些硬底座上，并把接口打磨到让 Agent 顺手好用。</p></li>
+  </ol>
+  <p class="pm-label">对 PM 的启发</p>
+  <p class="pm-text">- **先分清自己是在优化操作路径，还是在做一个仍然要人亲自点完的新界面。** 把搜索改成「智能搜索」，或在角落加一个 Copilot，看起来像升级，也可能只是给原来的表单加了一层对话皮。如果用户的任务已经可以被通用 Agent 规划并调用完成，再把人留在自家界面里走完流程，并不自动等于体验更好。 - **不要把软件的功能边界，误认成用户的任务边界。** 用户要完成的往往是一件跨系统的事，而不是在一个产品里把该产品的功能用全。为此再造一个只能看见局部数据、局部权限的封闭 Agent，用户并没有少做事，只是多管理了一个入口。 - **决定做不做垂直 Agent 之前，先问方法是不是真的无法被表达、无法被替代。** 行业提示词和固定工作流，很容易被拆成别人可以调用的 Skill。真正值得保留在自己手里的，更可能是独家数据、必须被准确执行的规则、真实世界里的履约，以及对结果负责的能力。 - **开放接口可以要价，但不能把「不被调用」当成保护自己的方式。** 认证、授权、配额、审计和计费，是在转移控制点，而不是把大门重新锁上。为了守住人类 DAU 而拒绝被调用，短期也许能看住原来的转化，长期则可能让通用入口直接绕开自己。 - **新的收费方式可以还没有答案，但这不能成为停在旧形态里的理由。** 按席位卖年费的逻辑，确实会随着「没人打开 App」一起动摇。对 PM 来说，更需要先保住还在牌桌上的筹码：存量客户、业务数据和真实场景。然后再问，怎样为调用、质量和责任定价。</p>
+  <p class="pm-links"><a href="https://www.woshipm.com/ai/6503605.html">原文</a></p>
+</article>
+<article class="entry pm-entry pm-deep" id="r2" data-entry-id="r2">
+  <div class="pm-entry-head">
+    <p class="name">浅吐复杂组织协同的 AI 痛苦<span class="src">柠檬饼干净又卫生</span></p>
+    <button type="button" class="r-mark-here" data-entry-id="r2" aria-pressed="false" aria-label="标记读到这里，R2">标记读到这里</button>
+  </div>
+  <p class="pm-src">人人都是产品经理，作者柠檬饼干净又卫生（微信公众号同名），2026-12-02。</p>
+  <p class="pm-note"><span class="pm-k">依据</span>已读完该文全文。这是一篇以作者近半年在复杂组织里的感受为起点的评论，不是一份带样本量和对照实验的调研。文中关于「一个人同时挂着七八件事」、反馈从「两三天」变成「一两个小时」、以及 AI 出方案后还要再改 2 到 3 轮，都是作者对自己工作节奏的描述，本期不把它们写成已单独核实的行业均值。文中提到的刘慈欣《诗云》，是用来比喻「能生成一切，却判断不了价值」；本期按比喻来读，不另作作品层面的展开。</p>
+  <p class="pm-label">核心观点</p>
+  <ol class="pm-pts">
+    <li><p>**他要解释的不是「AI 不够强」，而是「个人提效已经发生，自己却越来越累」。** 他写 AI 用的人越来越多，讨论也从个人提效上升到组织提效；但自己近半年来的感觉是更累，并认为在组织结构复杂的公司里，会有人有类似感受。</p></li>
+    <li><p>**第一层负担，是任务变多之后的高频上下文切换。** AI 把效率提上去后，分到每个人头上的活也更多了。他写自己可能同时挂着七八件事：早上刚和一个需求方对齐方案，中午另一个群又弹出三个问题，下午又要对另一份方案。每个任务都有自己的上下文：推进到哪了、卡在哪里、下一步怎么调整。过去要推进一件事，需要把这份上下文回忆起来再做决策；现在则是在多个任务之间来回切换，记忆量逼近人脑上限。当正在推进 A 时，B 的相关方突然提问，人会一时想不起来，先去翻聊天记录和历史文档，把上下文一点点捡回来，并因此被卡住很久。</p></li>
+    <li><p>**第二层负担，是协同节奏变快之后，决策被要求当场完成。** 以前推一个需求，是自己先想清楚，再分别和 A、B、C 讨论，各自花两三天去看、去验证，再收回来对齐；现在一两个小时就返回了。以前一份东西发出去，要等两三天才有反馈，现在同样是一两个小时，而且文档还一版比一版长。一两件事还可以应付，七八件同时这样，就要在多个任务里切换，接住每个需求方随时变化的问题，快速理解上下文，还要当场做出高质量决策。</p></li>
+    <li><p>**第三层是：这些问题并不能顺手交给 AI 解决，因为协同里真正有用的判断，往往还没进文档。** 每个协同方脑子里都装着一堆没落进文档的东西：为什么这么定、哪个坑踩过、哪个方案其实早被否了。这些恰恰是决策要用的，却不在 AI 能看到的材料里。AI 也不会主动去问。它能很快给出一版方案，但出完往往还要再改 2 到 3 轮。如果头上同时有几个需求，人既要在任务和需求方之间穿插，还要跟自己的 AI 穿插，就会变得像打地鼠。于是项目协同的最后一公里，仍然落在人脑上；这样的事情一多，人就会过载。</p></li>
+    <li><p>**AI 还让信息过度发散，把「找到真需求」变成一件更难收敛的事。** 每个人都能产出看起来像模像样的需求文档，甚至顺手做个 demo，产出的门槛被抹平了。可 AI 的生成方式是发散的：给它一个点，它会扩成一圈，一句话的需求变成好几倍的信息。这些产物又常常没有经过充分审核，就丢给下一个人，也就是他所说的「AI 废料」。于是一份文档里，适合当前版本的真需求、伪需求、以及真但还轮不到这个版本的需求，会混在一起。真假混杂之后，收敛的成本指数级上升，最后还是得靠传统沟通一一剔除；而内容翻了几倍，沟通成本也跟着翻了几倍。他用《诗云》作比：好的那首其实在里面，但生成一切的系统判断不了哪一首才有价值。更麻烦的是，这一点还可能变成有话语权的一方攻击你的条件——一句「明明 XX 很重要，为什么没在里面」，就会把人重新按进那堆海量信息里。有话语权还可以反驳，没有的话就只能受着。</p></li>
+    <li><p>**他把问题收成两件：复杂组织里的信息壁垒，以及过程共识没有被收住。** 个人能告诉 AI 的，本来就只是冰山上露出的一角，真正的判断依据还在记忆、聊天记录和亲自踩过的坑里。放到组织里更明显：几十上百个人各自只持有一角，谁也不完整。表面上看信息都在文档里，其实大部分还在水面下。与此同时，信息本身在高速变化，每个人都会在自己一侧攒出一份「我认可的版本」。这些中间共识如果不在组织层面收一次，就会变成新的信息熵增：A 的版本、B 的版本、AI 给的版本各说各话。所以真正缺的，不是更强的信息生产能力，而是一个能沉淀共识的地方。</p></li>
+    <li><p>**他给出的方向是「团队层的 AI 协同架构」，但承认现在还缺打通现场的最后一公里。** 这个架构不能只是背景资料库，还得能把各方在思考过程中形成的判断统一存下来，而不是散在各自的对话框里。一方面尽量把信息收敛，让人基于同一份事实做决策；另一方面，最好能把物料、思考、决策和产出收到同一个层面上。现有的工具和协同模式并不是没有，问题是它们打不通真实的生产现场：IM 里的对话、文档里的批注、各自电脑上的草稿和素材，仍在各处。如果还依赖人来整理，这条路径就很难成立。因此现在缺的，是低成本、准确地让 AI 感知到团队层的信息。他把这题看成有难度的，也没有宣称自己已经做出了答案，而是说要看哪个大厂愿意花力气去打通。</p></li>
+  </ol>
+  <p class="pm-label">对 PM 的启发</p>
+  <p class="pm-text">- **个人提效，不会自动变成组织提效；有时它先把更多任务、更快的往返，压回同一个人身上。** 生成更快、反馈更快，并不等于决策已经更快、更好。对 PM 来说，要看的不只是「是不是用上了 AI」，还有一个人正在同时切换几份上下文，以及这些上下文是不是还只能靠人自己记。 - **协同里最值钱的往往不是又一篇完整文档，而是还没被写下来的判断。** 为什么这样定、哪个方案已经被否、哪个坑不能再踩，常常还留在聊天记录和每个人自己脑子里。只把可见材料丢给 AI，再让它快速出一版方案，并不等于已经补上了决策所需的那一层。 - **产出门槛下降之后，更要单独做「收敛」这件事。** 真需求、伪需求、以及此刻还不该做的需求，被写进同一份看起来很完整的文档里，寻找和对齐的成本都会上升。有话语权的人再从这堆信息里抽出一句「为什么没有 XX」，争论还会继续放大。对 PM 来说，生成可以更快，筛选、裁决和记录「我们现在认什么」不能一起省掉。 - **缺的不一定是更强的模型，而是一个能把中间共识存下来的地方。** 每个人都有自己认可的版本，再加上 AI 给出的版本，信息会继续增熵。先让各方基于同一份事实讨论，比再增加一轮生成更重要。 - **如果还要靠人去整理 IM、文档和本地草稿，所谓团队层的 AI 协同就还没有走完最后一公里。** 作者把打通现场信息看成一道尚未解开的题。对 PM 来说，这提醒的是：先不要假定「再上一个工具」就已经解决了组织协同；先问这个工具能不能感知到真实发生过的讨论、判断和否决。</p>
+  <p class="pm-links"><a href="https://www.woshipm.com/ai/6503712.html">原文</a></p>
+</article>
+<h3 class="pm-grp" id="g-brief">简讯</h3>
+<article class="entry pm-entry pm-brief" id="b-1" data-entry-id="b-1">
+  <div class="pm-entry-head">
+    <p class="name">Playtika</p>
+    <button type="button" class="r-mark-here" data-entry-id="b-1" aria-pressed="false" aria-label="标记读到这里，简讯 1">标记读到这里</button>
+  </div>
+  <p class="pm-text">公司 12 月 2 日向 SEC 提交的 8-K 说，为进一步优化组织和成本结构，以及在游戏组合内的资源分配，将把现有员工削减约 15%；预计与该计划相关的合计费用约为 1,500 万美元，主要用于离职金、适用法域的通知期付款、员工福利及相关成本，并预计在 2026 年底前基本完成，具体须遵守各地法律规定。同日作为 8-K 附件提交的 CEO Robert Antokol 致员工备忘录给出了两个理由：一是「AI tools and agents have matured and are reshaping how we operate. Almost every employee is using AI daily.」，并写通过把更先进的能力纳入工作流，「we are evolving toward smaller, more agile, and autonomous teams」；二是 SuperPlay 仍在强劲增长、June’s Journey 仍是最稳固的休闲游戏之一，但「revenue is challenging across much of our organic portfolio」，因此需要让成本结构与业务表现对齐。8-K 和这份备忘录都只写了约 15%，没有公布具体人数。 （TNW 对同一份 8-K 和备忘录的报道，本机 curl 可打开；8-K 原文  与备忘录  抓取工具可读到全文，本机 curl 返回 403）</p>
+  <p class="pm-links"><a href="https://thenextweb.com/news/playtika-layoffs-15-percent-ai-agents-antokol">原文</a><a href="https://www.sec.gov/Archives/edgar/data/1828016/000182801626000059/pltk-20261202.htm">原文</a><a href="https://www.sec.gov/Archives/edgar/data/1828016/000182801626000059/ceomemo.htm">原文</a></p>
+</article>
+<article class="entry pm-entry pm-brief" id="b-2" data-entry-id="b-2">
+  <div class="pm-entry-head">
+    <p class="name">字节跳动／剪映系</p>
+    <button type="button" class="r-mark-here" data-entry-id="b-2" aria-pressed="false" aria-label="标记读到这里，简讯 2">标记读到这里</button>
+  </div>
+  <p class="pm-text">36氪《智能涌现》12 月 2 日报道，从多个独立信源获悉，剪映系近日完成一轮整体组织调整：剪映、CapCut、即梦、Dreamina、醒图将整体交由 TikTok 产品与运营负责人支颖负责；支持即梦的模型算法团队改由 Seedance 负责人曾妍接管；原剪映业务负责人张楠将正式转为内部顾问，参与公司文化和管理工作。这是媒体依据信源的报道，官方尚未公开回应。 （每经 12 月 2 日对同一调整的报道  ；新浪财经转述  ）</p>
+  <p class="pm-links"><a href="https://www.36kr.com/p/4094470921847554">原文</a><a href="https://www.nbd.com.cn/articles/2026-12-02/4665597.html">原文</a><a href="https://finance.sina.com.cn/roll/2026-12-02/doc-inkatexq9629985.shtml">原文</a></p>
+</article>
+  <footer>
+    <div>PM DIGEST · 2026-12-03</div>
+  </footer>
+</div>
+<script>(function(){var ls=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));var ts=ls.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
+function f(){var k=-1;for(var j=0;j<ts.length;j++){if(ts[j]&&ts[j].getBoundingClientRect().top<120)k=j;}ls.forEach(function(a,j){a.classList.toggle('on',j===k);});
+if(k>=0){var a=ls[k],t=a.closest('.toc');var r=a.getBoundingClientRect(),q=t.getBoundingClientRect();if(r.top<q.top||r.bottom>q.bottom)t.scrollTop+=r.top-q.top-q.height/2;}}
+addEventListener('scroll',f,{passive:true});f();})();</script>
+<script>
+/* PM Digest manual bookmark.
+   Only click handlers write to localStorage. Scroll, load, hash, and history must never save or overwrite.
+   One bookmark per browser: { date: 'YYYY-MM-DD', id: 'e-serial'|'rN'|'b-N'|... }. No account, no cross-device, no auto-jump.
+*/
+(function (root) {
+  var KEY = 'pmDigest.bookmark';
+  var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  var ID_RE = /^(e-\d+|e-serial|e-queue|r\d+|b-\d+|p-\d+)$/;
+  var bound = false;
+  var storageAvailable = true;
+  var lastError = '';
+
+  function announce(msg) {
+    var el = root.document && document.querySelector('.r-bookmark-status');
+    if (el) el.textContent = msg || '';
+  }
+
+  function getStore() {
+    try {
+      return root.localStorage;
+    } catch (err) {
+      storageAvailable = false;
+      lastError = 'localStorage unavailable';
+      return null;
+    }
+  }
+
+  function normalize(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var date = raw.date;
+    var id = raw.id;
+    if (typeof date !== 'string' || typeof id !== 'string') return null;
+    if (!DATE_RE.test(date) || !ID_RE.test(id)) return null;
+    return { date: date, id: id };
+  }
+
+  function read() {
+    lastError = '';
+    var store = getStore();
+    if (!store) return null;
+    var txt;
+    try {
+      txt = store.getItem(KEY);
+    } catch (err) {
+      storageAvailable = false;
+      lastError = 'read failed';
+      return null;
+    }
+    if (txt == null || txt === '') return null;
+    var parsed;
+    try {
+      parsed = JSON.parse(txt);
+    } catch (err) {
+      try { store.removeItem(KEY); } catch (e2) {}
+      return null;
+    }
+    var bm = normalize(parsed);
+    if (!bm) {
+      try { store.removeItem(KEY); } catch (e2) {}
+      return null;
+    }
+    return bm;
+  }
+
+  function write(bm) {
+    lastError = '';
+    var norm = normalize(bm);
+    if (!norm) {
+      lastError = 'invalid bookmark';
+      return false;
+    }
+    var store = getStore();
+    if (!store) {
+      announce('无法保存书签，浏览器可能禁用了本地存储');
+      return false;
+    }
+    try {
+      store.setItem(KEY, JSON.stringify(norm));
+      storageAvailable = true;
+      announce('已标记到 ' + norm.date + ' ' + entryLabel(norm.id));
+      return true;
+    } catch (err) {
+      storageAvailable = false;
+      lastError = 'write failed';
+      announce('无法保存书签，浏览器可能禁用了本地存储');
+      return false;
+    }
+  }
+
+  function clear() {
+    lastError = '';
+    var store = getStore();
+    if (!store) {
+      announce('无法清除书签，浏览器可能禁用了本地存储');
+      return false;
+    }
+    try {
+      store.removeItem(KEY);
+      storageAvailable = true;
+      announce('已清除标记');
+      return true;
+    } catch (err) {
+      storageAvailable = false;
+      lastError = 'clear failed';
+      announce('无法清除书签，浏览器可能禁用了本地存储');
+      return false;
+    }
+  }
+
+  function pageDate() {
+    var doc = root.document;
+    if (doc) {
+      var marked = doc.querySelector('[data-digest-date]');
+      if (marked) {
+        var d = marked.getAttribute('data-digest-date');
+        if (d && DATE_RE.test(d)) return d;
+      }
+    }
+    var path = (root.location && root.location.pathname) || '';
+    var m = path.match(/digest-(\d{4}-\d{2}-\d{2})\.html$/);
+    if (m) return m[1];
+    if (root.DIGEST_ARCHIVE && root.DIGEST_ARCHIVE.length && root.DIGEST_ARCHIVE[0].d) {
+      return root.DIGEST_ARCHIVE[0].d;
+    }
+    return '';
+  }
+
+  function entryLabel(id) {
+    if (!id) return '';
+    if (/^e-\d+$/.test(id)) return '第 ' + id.slice(2) + ' 条';
+    if (id === 'e-serial') return '连载';
+    if (id === 'e-queue') return '连载顺序';
+    if (/^r\d+$/.test(id)) return id.toUpperCase();
+    if (/^b-\d+$/.test(id)) return '简讯 ' + id.slice(2);
+    if (/^p-\d+$/.test(id)) return '第 ' + id.slice(2) + ' 节';
+    return id;
+  }
+  function entryNum(id) { return entryLabel(id); }
+
+  function attachTag(li, bm) {
+    li.classList.add('r-has-bookmark');
+    var slot = document.createElement('span');
+    slot.className = 'r-bookmark-slot';
+    var link = document.createElement('a');
+    link.className = 'r-last-read';
+    link.href = 'digest-' + bm.date + '.html#' + bm.id;
+    link.textContent = '上次读到';
+    link.setAttribute('aria-label', '上次读到 ' + bm.date + ' ' + entryLabel(bm.id));
+    var clr = document.createElement('button');
+    clr.type = 'button';
+    clr.className = 'r-clear-mark';
+    clr.textContent = '清除';
+    clr.setAttribute('aria-label', '清除阅读书签');
+    slot.appendChild(link);
+    slot.appendChild(clr);
+    li.appendChild(slot);
+  }
+
+  function paintRail(bm) {
+    var doc = root.document;
+    if (!doc) return;
+    var lis = doc.querySelectorAll('.rail .a-list li, .arch-m .a-list li');
+    for (var i = 0; i < lis.length; i++) {
+      lis[i].classList.remove('r-has-bookmark');
+      var old = lis[i].querySelector('.r-bookmark-slot');
+      if (old) old.parentNode.removeChild(old);
+    }
+    if (!bm) return;
+    var nodes = doc.querySelectorAll('.rail .a-list li[data-date="' + bm.date + '"], .arch-m .a-list li[data-date="' + bm.date + '"]');
+    for (var j = 0; j < nodes.length; j++) attachTag(nodes[j], bm);
+  }
+
+  function paintEntries(bm) {
+    var doc = root.document;
+    if (!doc) return;
+    var date = pageDate();
+    var entries = doc.querySelectorAll('article[data-entry-id]');
+    for (var i = 0; i < entries.length; i++) {
+      var art = entries[i];
+      var id = art.getAttribute('data-entry-id');
+      var on = !!(bm && bm.date === date && bm.id === id);
+      art.classList.toggle('r-bookmarked', on);
+      var btn = art.querySelector('.r-mark-here');
+      if (!btn) continue;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) {
+        btn.textContent = '清除标记';
+        btn.setAttribute('aria-label', '清除标记，' + entryLabel(id));
+      } else {
+        btn.textContent = '标记读到这里';
+        btn.setAttribute('aria-label', '标记读到这里，' + entryLabel(id));
+      }
+    }
+  }
+
+  function paint() {
+    var bm = read();
+    paintRail(bm);
+    paintEntries(bm);
+    return bm;
+  }
+
+  function onMarkClick(btn) {
+    var id = btn.getAttribute('data-entry-id');
+    var date = pageDate();
+    if (!id || !DATE_RE.test(date) || !ID_RE.test(id)) return;
+    var bm = read();
+    if (bm && bm.date === date && bm.id === id) clear();
+    else write({ date: date, id: id });
+    paint();
+  }
+
+  function onDocumentClick(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var mark = t.closest('.r-mark-here');
+    if (mark) {
+      ev.preventDefault();
+      onMarkClick(mark);
+      return;
+    }
+    var clr = t.closest('.r-clear-mark');
+    if (clr) {
+      ev.preventDefault();
+      clear();
+      paint();
+    }
+  }
+
+  function bind() {
+    if (bound || !root.document) return;
+    root.document.addEventListener('click', onDocumentClick);
+    bound = true;
+  }
+
+  function init() {
+    bind();
+    paint();
+    /* Do not scroll, do not change location, do not write storage on load. */
+  }
+
+  var api = {
+    KEY: KEY,
+    read: read,
+    write: write,
+    clear: clear,
+    pageDate: pageDate,
+    paint: paint,
+    init: init,
+    bind: bind,
+    normalize: normalize,
+    get lastError() { return lastError; },
+    get storageAvailable() { return storageAvailable; },
+    get bound() { return bound; }
+  };
+
+  root.ReadingBookmark = api;
+  root.PMBookmark = api;
+  /* Script is inlined at the end of the page; required nodes already exist. Init now.
+     Do not wait for DOMContentLoaded — and never write storage or jump on init. */
+  if (root.document) init();
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+</body>
+</html>
